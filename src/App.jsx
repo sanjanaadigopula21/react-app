@@ -1,11 +1,20 @@
 
+import { useEffect, useState } from 'react'
 import './App.css'
 
 function App() {
+  const [time, setTime] = useState(new Date())
+  const [rovers, setRovers] = useState(6)
+
+  useEffect(() => {
+    const timer = setInterval(() => setTime(new Date()), 1000)
+    return () => clearInterval(timer)
+  }, [])
+
   const stats = [
     {
       title: 'ROVERS ONLINE',
-      value: '6 / 6',
+      value: `${rovers} / 6`,
       description: 'Active rover units',
     },
     {
@@ -27,7 +36,42 @@ function App() {
 
   return (
     <main className="dashboard">
-      <section className="stats-grid">
+      <header className="navbar">
+        <div className="brand">
+          <div className="brand-icon">N</div>
+          <div className="brand-name">
+            <h2>NETRA</h2>
+            <span>ROBOT MISSION CONTROL</span>
+          </div>
+        </div>
+
+        <nav className="nav-links">
+          <a href="#dashboard">Dashboard</a>
+          <a href="#fleet">Fleet</a>
+          <a href="#telemetry">Telemetry</a>
+          <a href="#alerts">Alerts</a>
+        </nav>
+
+        <div className="nav-right">
+          <span className="online">
+            <span className="online-dot"></span>
+            SYSTEM ONLINE
+          </span>
+
+          <span className="clock">
+            {time.toLocaleTimeString('en-US')}
+          </span>
+
+          <button
+            className="dispatch-btn"
+            onClick={() => alert('Mission dispatch requested!')}
+          >
+            + Dispatch Mission
+          </button>
+        </div>
+      </header>
+
+      <section className="stats-grid" id="dashboard">
         {stats.map((stat) => (
           <article className="stat-card" key={stat.title}>
             <h3>{stat.title}</h3>
